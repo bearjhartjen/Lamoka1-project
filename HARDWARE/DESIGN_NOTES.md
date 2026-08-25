@@ -65,7 +65,7 @@ Changes made to get the schematics ready for PCB layout:
 - C37-C40, 100n 0603 (CL10B104KB8NNNC), across the input rail (VIN/CSPM) to power ground (GNDPWR), placed near the switching FETs. VIN/PGNDM/PGNDS label names tie into the existing input-rail and power-ground nets.
 
 **Symbol libraries**
-- New libs created: `2026-08-02_00-00-01` (4R7), `-02` (10R), `-03` (220p), and `-04` (RC0603FR-0747KL for R7). Registered in sym-lib-table and embedded in Boost.kicad_sch.
+- R7 was replaced with Q5 (BSS138 MOSFET) for MCU-controlled MODE pin switching. Added new lib `2026-07-06_18-33-39` (BSS138). Registered in sym-lib-table and embedded in Boost.kicad_sch.
 
 **Footprints (ChargingSection.kicad_sch)**
 - C15 = Components:PCAP_10x10-ELECT_NCA
