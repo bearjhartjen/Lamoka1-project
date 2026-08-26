@@ -1,0 +1,34 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "inverter-complete-v2")
+	(paper "A3")
+	(title_block
+		(title "Lamoka1 Inverter H-Bridge")
+		(date "2026-08-26")
+		(rev "2")
+		(company "Flamingo-n-Cactus")
+		(comment 1 "120Vrms AC output, 170V DC link, 30A max current")
+		(comment 2 "RP2354A-controlled H-bridge, UCC21520 gate drivers")
+	)
+	(lib_symbols
+		(symbol "Device:Q_NMOS")
+		(symbol "Device:D")
+		(symbol "Device:R")
+		(symbol "Device:CP")
+		(symbol "Integrator:UCC21520")
+	)
+
+	(sheet
+		(name "H-Bridge")
+		(at 0 0)
+		(hierarchical)
+	)
+
+	(sheet_instances
+		(path "/inverter/hbridge"
+			(page "H-Bridge")
+		)
+	)
+)

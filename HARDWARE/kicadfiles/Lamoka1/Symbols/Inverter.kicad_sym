@@ -1,0 +1,134 @@
+(kicad_symbol_lib (version 20220914) (generator "SymbolEditor")
+  (symbol "Inverter:H-Bridge"
+    (symbol "HBridge_1_1"
+      (polyline (pts (xy 0 0) (xy 5.08 0) (xy 10.16 5.08) (xy 10.16 -5.08) (xy 15.24 0) (xy 20.32 0)))
+      (pin power_in line (at 0 0 0) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))
+      (pin passive line (at 10.16 5.08 90) (length 2.54) (name "OUT+" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))
+      (pin passive line (at 10.16 -5.08 270) (length 2.54) (name "OUT-" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))
+      (pin passive line (at 15.24 0 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))
+    )
+  )
+  (symbol "Inverter:DC-Link-Cap"
+    (symbol "DC_Cap_1_1"
+      (polyline (pts (xy -2.54 0) (xy 2.54 0)) (stroke (width 0.508) (type default)) (fill (type none)))
+      (polyline (pts (xy -2.54 -2.54) (xy 2.54 -2.54)) (stroke (width 0.508) (type default)) (fill (type none)))
+      (pin passive line (at -3.81 0 0) (length 2.54) (name "+" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))
+      (pin passive line (at 3.81 0 180) (length 2.54) (name "-" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))
+    )
+  )
+  (symbol "Inverter:Current-Sense"
+    (symbol "Isense_1_1"
+      (polyline (pts (xy 0 0) (xy 0 5.08))) (stroke (width 0.254) (type default)) (fill (type none))
+      (polyline (pts (xy 0 5.08) (xy 5.08 5.08)))
+      (pin passive line (at 0 0 270) (length 2.54) (name "IN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))
+      (pin passive line (at 0 7.62 90) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))
+      (pin passive line (at 7.62 5.08 180) (length 2.54) (name "SHGND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))
+    )
+  )
+  (symbol "Inverter:Output-Filter"
+    (symbol "LPF_1_1"
+      (polyline (pts (xy 0 0) (xy 0 10.16)))
+      (polyline (pts (xy 0 5.08) (xy 10.16 5.08)))
+      (polyline (pts (xy 10.16 5.08) (xy 10.16 0)))
+      (pin passive line (at -2.54 5.08 180) (length 2.54) (name "IN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))
+      (pin passive line (at 12.7 5.08 0) (length 2.54) (name "OUT" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))
+      (pin passive line (at 5.08 12.7 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))
+    )
+  )
+  (symbol "Inverter:Control-Interface"
+    (symbol "CtrlIfc_1_1"
+      (polyline (pts (xy 0 0) (xy 0 10.08) (xy 15.24 10.08) (xy 15.24 0) (xy 0 0)))
+      (pin input line (at 0 2.54 0) (length 2.54) (name "PWM_AH" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))
+      (pin input line (at 0 7.62 0) (length 2.54) (name "PWM_AL" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))
+      (pin input line (at 7.62 10.08 0) (length 2.54) (name "ENABLE" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))
+      (pin output line (at 15.24 10.08 180) (length 2.54) (name "FAULT" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))
+      (pin power_in line (at 7.62 0 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))
+    )
+  )
+  (symbol "Inverter:DC-Link-Voltage-Sense"
+    (symbol "VDS_1_1"
+      (polyline (pts (xy 0 0) (xy 0 5.08)))
+      (polyline (pts (xy 0 2.54) (xy 2.54 2.54)))
+      (polyline (pts (xy 0 5.08) (xy 2.54 5.08)))
+      (pin input line (at -2.54 2.54 180) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))
+      (pin output line (at 3.81 2.54 0) (length 2.54) (name "VSENSE" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))
+      (pin passive line (at 2.54 5.08 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))
+    )
+  )
+  (symbol "Inverter:Overcurrent-Protection"
+    (symbol "OCP_1_1"
+      (polyline (pts (xy 0 0) (xy 0 5.08) (xy 5.08 5.08) (xy 5.08 0) (xy 0 0)))
+      (polyline (pts (xy 2.54 1.27) (xy 2.54 3.81)))
+      (pin passive line (at -2.54 2.54 180) (length 2.54) (name "SENSE" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))
+      (pin power_in line (at 2.54 5.08 90) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))
+      (pin output line (at 7.62 2.54 0) (length 2.54) (name "TRIP" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))
+      (pin power_in line (at 5.08 0 270) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))
+    )
+  )
+)
+
+(symbol "Inverter:H-Bridge"
+  (pin_names (offset 0.254))
+  (in_bom yes)
+  (on_board yes)
+  (property "Reference" "HB"
+    (at 0 2.54 0)
+    (show_name yes)
+    (do_not_autoplace no)
+    (effects (font (size 1.524 1.524)))
+  )
+  (property "Value" "H-Bridge"
+    (at 0 -2.54 0)
+    (show_name yes)
+    (do_not_autoplace no)
+    (effects (font (size 1.524 1.524)))
+  )
+)
+
+(symbol "Inverter:DC-Link-Cap"
+  (pin_names (offset 0.254))
+  (in_bom yes)
+  (on_board yes)
+  (property "Reference" "C"
+    (at 0 2.54 0)
+    (show_name yes)
+    (do_not_autoplace no)
+    (effects (font (size 1.524 1.524)))
+  )
+  (property "Value" "470uF 200V"
+    (at 0 -2.54 0)
+    (show_name yes)
+    (do_not_autoplace no)
+    (effects (font (size 1.524 1.524)))
+  )
+  (property "Footprint" "Capacitor_SMD:CP_1812_4532Metric"
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects (font (size 1.27 1.27) italic) hide)
+  )
+)
+
+(symbol "Inverter:Current-Sense-Resistor"
+  (pin_names (offset 0.254))
+  (in_bom yes)
+  (on_board yes)
+  (property "Reference" "Rs"
+    (at 0 2.54 0)
+    (show_name yes)
+    (do_not_autoplace no)
+    (effects (font (size 1.524 1.524)))
+  )
+  (property "Value" "0.01mOh 30W"
+    (at 0 -2.54 0)
+    (show_name yes)
+    (do_not_autoplace no)
+    (effects (font (size 1.524 1.524)))
+  )
+  (property "Footprint" "Resistor_SMD:RC1010FR-0710KL"
+    (at 0 0 0)
+    (show_name no)
+    (do_not_autoplace no)
+    (effects (font (size 1.27 1.27) italic) hide)
+  )
+)

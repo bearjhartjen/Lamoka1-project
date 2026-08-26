@@ -1,0 +1,17 @@
+Reference,Value,Footprint,Quantity,Notes
+Q1,IXFN110N60P3,TO-220-3,1,High-side Leg A, 600V 110A
+Q2,IXFN110N60P3,TO-220-3,1,Low-side Leg A, 600V 110A
+Q3,IXFN110N60P3,TO-220-3,1,Low-side Leg B, 600V 110A
+Q4,IXFN110N60P3,TO-220-3,1,High-side Leg B, 600V 110A
+U1,UCC21520,SOIC-8,1,Gate driver for Q1,Q1 high-side
+U2,UCC21520,SOIC-8,1,Gate driver for Q2,Q2 low-side
+U3,UCC21520,SOIC-8,1,Gate driver for Q3,Q3 low-side
+U4,UCC21520,SOIC-8,1,Gate driver for Q4,Q4 high-side
+DB1,UF4007,DO-41,1,Bootstrap diode for U1
+DB2,UF4007,DO-41,1,Bootstrap diode for U4
+Cboot1,100nF,0603,1,Bootstrap capacitor for U1
+Cboot2,100nF,0603,1,Bootstrap capacitor for U4
+C1,470uF,Radial-16mm,1,DC link capacitor, 200V minimum
+C2,1uF,Radial-10mm,1,DC link filtering, 200V
+Rs,0.01mOhm,1W Resistor,1,Current sense, 30W minimum rating
+F1,15A Slow-Blow,Fuse Holder,1,Input protection
