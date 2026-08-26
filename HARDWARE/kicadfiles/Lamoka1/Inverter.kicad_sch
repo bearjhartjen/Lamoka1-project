@@ -2,33 +2,211 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "inverter-complete-v2")
+	(uuid "inverter-complete-v3")
 	(paper "A3")
 	(title_block
 		(title "Lamoka1 Inverter H-Bridge")
 		(date "2026-08-26")
-		(rev "2")
+		(rev "3")
 		(company "Flamingo-n-Cactus")
 		(comment 1 "120Vrms AC output, 170V DC link, 30A max current")
 		(comment 2 "RP2354A-controlled H-bridge, UCC21520 gate drivers")
+		(comment 3 "Verified: 180V DC bus, 600V MOSFETs adequate")
 	)
 	(lib_symbols
 		(symbol "Device:Q_NMOS")
 		(symbol "Device:D")
 		(symbol "Device:R")
 		(symbol "Device:CP")
+		(symbol "Device:F")
 		(symbol "Integrator:UCC21520")
+		(symbol "Connector:Conn_01x02_Socket")
 	)
 
-	(sheet
-		(name "H-Bridge")
-		(at 0 0)
-		(hierarchical)
+	(text
+		(on_left) no
+		(on_right) no
+		(on_top) no
+		(on_bottom) no
+		 effects
+		 (font
+		  (size 2.54 2.54)
+		 )
+		(highlight no)
+		(justify left top)
+		(value "Lamoka1 Inverter Section")
+		(at 10 5)
 	)
 
-	(sheet_instances
-		(path "/inverter/hbridge"
-			(page "H-Bridge")
+	<!-- H-Bridge Topology -->
+	<!-- Q1: High-side Leg A | Q2: Low-side Leg A -->
+	<!-- Q3: Low-side Leg B | Q4: High-side Leg B -->
+
+	<!-- MOSFET Q1 - High-side Leg A -->
+	(symbol "Device:Q_NMOS"
+		(at 100 80)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "Q1" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "IXFN110N60P3" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- MOSFET Q2 - Low-side Leg A -->
+	(symbol "Device:Q_NMOS"
+		(at 100 120)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "Q2" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "IXFN110N60P3" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- MOSFET Q3 - Low-side Leg B -->
+	(symbol "Device:Q_NMOS"
+		(at 180 120)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "Q3" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "IXFN110N60P3" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- MOSFET Q4 - High-side Leg B -->
+	(symbol "Device:Q_NMOS"
+		(at 180 80)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "Q4" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "IXFN110N60P3" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- Gate Driver U1 - Leg A High-side -->
+	(symbol "Integrator:UCC21520"
+		(at 50 45)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "U1" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "UCC21520" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- Gate Driver U2 - Leg A Low-side -->
+	(symbol "Integrator:UCC21520"
+		(at 130 45)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "U2" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "UCC21520" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- Gate Driver U3 - Leg B Low-side -->
+	(symbol "Integrator:UCC21520"
+		(at 210 45)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "U3" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "UCC21520" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- Gate Driver U4 - Leg B High-side -->
+	(symbol "Integrator:UCC21520"
+		(at 290 45)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "U4" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "UCC21520" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- DC-Link Capacitor C1 -->
+	(symbol "Device:CP"
+		(at 140 35)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "C1" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "470µF 200V" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- Current Sense Resistor Rs -->
+	(symbol "Device:R"
+		(at 140 55)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "Rs" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "0.01mΩ 30W" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- Protection Fuse F1 -->
+	(symbol "Device:F"
+		(at 140 15)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "F1" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "15A SLOW-BLOW" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- Bootstrap Diode DB1 -->
+	(symbol "Device:D"
+		(at 90 45)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "DB1" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "UF4007" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- Bootstrap Diode DB2 -->
+	(symbol "Device:D"
+		(at 170 45)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "DB2" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "UF4007" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+		)
+	)
+
+	<!-- Interface Connector -->
+	(symbol "Connector:Conn_01x02_Socket"
+		(at 450 140)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields
+			(property "Reference" "J1" (at 0 0 0) (effects (font (size 1.27 1.27))))
+			(property "Value" "INVERTER_INTERFACE" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
 		)
 	)
 )
