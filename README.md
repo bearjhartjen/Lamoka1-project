@@ -5,11 +5,14 @@
 ![Lamoka1 DEV-Brain](Images/Lamoka1-DEV-Brain.png)
 
 The DEV-Brain is an experimental board for testing the Lamoka1’s control and user interface concepts in a cheap and simple medium. More information can be found [here.](Lamoka1-DEV-Brain/Readme.md)
+
+
+
+Want a  Lamoka1-DEV-Brain to experiment on? Well, we have been working hard to make it easy for you.
+
+**Here's our guide: [Click Me :)](Lamoka1-DEV-Brain/Get-it-figured)**
+
 ---
-
-
-
-</div>
 
 
 ## Scope of Lamoka1
